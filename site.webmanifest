@@ -1,0 +1,13 @@
+{
+  "name": "Appe Junction",
+  "short_name": "Appe Junction",
+  "description": "Healthy homemade appe & chutneys – cloud kitchen in Indore.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fef4e8",
+  "theme_color": "#1f5f2a",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
