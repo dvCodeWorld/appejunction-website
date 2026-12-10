@@ -19,3 +19,28 @@ When you change content, update `<lastmod>` in `sitemap.xml`.
 
 At launch: replace the "coming soon" Swiggy/Zomato pills with links to your restaurant pages,
 and add `"sameAs": [...]` (Swiggy, Zomato, Instagram URLs) to the Organization block in the JSON-LD.
+
+## Connecting the Namecheap domain
+Namecheap → Domain List → `appejunction.com` → **Manage** → **Advanced DNS**.
+
+1. Delete the existing parking records (`CNAME www → parkingpage.namecheap.com` and the `URL Redirect @` record).
+2. Add these records:
+
+| Type | Host | Value | TTL |
+|---|---|---|---|
+| A Record | `@` | `185.199.108.153` | Automatic |
+| A Record | `@` | `185.199.109.153` | Automatic |
+| A Record | `@` | `185.199.110.153` | Automatic |
+| A Record | `@` | `185.199.111.153` | Automatic |
+| CNAME Record | `www` | `dvcodeworld.github.io.` | Automatic |
+
+3. Wait 15 min – a few hours. Then in GitHub → repo **Settings → Pages**, tick **Enforce HTTPS** once the certificate is ready.
+
+`appejunction.com` will redirect to `https://www.appejunction.com` automatically.
+
+## Getting Google to index it
+1. [Google Search Console](https://search.google.com/search-console) → Add property → **Domain** → `appejunction.com` → add the TXT record it gives you in Namecheap Advanced DNS → Verify.
+2. Sitemaps → submit `https://www.appejunction.com/sitemap.xml`.
+3. URL Inspection → `https://www.appejunction.com/` → **Request indexing**.
+4. Create a free **Google Business Profile** (service-area business, Indore) and link the website – this matters most for "appe near me" searches.
+5. Optional: [Bing Webmaster Tools](https://www.bing.com/webmasters) → import from Search Console.
